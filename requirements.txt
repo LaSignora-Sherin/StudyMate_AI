@@ -5,3 +5,5 @@ faiss-cpu==1.16.1
 groq==1.7.0
 streamlit==1.68.0
 python-dotenv==1.2.4
+pymupdf==2.3
+pytesseract==0.3.13

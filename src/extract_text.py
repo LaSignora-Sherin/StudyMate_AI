@@ -2,6 +2,8 @@
 from pathlib import Path
 from pypdf import PdfReader
 
+from ocr_utils import extract_text_with_ocr
+
 
 def extract_documents(documents_dir):
 
@@ -14,7 +16,6 @@ def extract_documents(documents_dir):
             f"Documents directory not found: {documents_path}"
         )
 
-    # Search PDFs recursively, including subject folders
     for pdf_file in sorted(documents_path.rglob("*.pdf")):
 
         try:
@@ -33,7 +34,6 @@ def extract_documents(documents_dir):
                 if text and text.strip():
                     extracted_text += text.strip() + "\n"
 
-            # Preserve relative path as document name
             source = pdf_file.relative_to(
                 documents_path
             ).as_posix()
@@ -58,7 +58,6 @@ def extract_documents_with_pages(documents_dir):
             f"Documents directory not found: {documents_path}"
         )
 
-    # Search PDFs recursively, including subject folders
     for pdf_file in sorted(documents_path.rglob("*.pdf")):
 
         try:
@@ -77,6 +76,14 @@ def extract_documents_with_pages(documents_dir):
 
                 text = page.extract_text()
 
+                # Use OCR when normal extraction returns no text
+                if not text or not text.strip():
+
+                    text = extract_text_with_ocr(
+                        pdf_file,
+                        page_number
+                    )
+
                 if text and text.strip():
 
                     pages.append({
@@ -84,7 +91,6 @@ def extract_documents_with_pages(documents_dir):
                         "text": text.strip()
                     })
 
-            # Preserve subject folder in source metadata
             source = pdf_file.relative_to(
                 documents_path
             ).as_posix()
