@@ -29,6 +29,7 @@ def search_faiss(question, model, index, all_chunks, top_k=3):
 
         results.append({
             "source": all_chunks[idx]["source"],
+            "page": all_chunks[idx].get("page"),
             "distance": float(distances[0][i]),
             "text": all_chunks[idx]["text"]
         })

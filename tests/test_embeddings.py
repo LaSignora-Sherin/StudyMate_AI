@@ -1,6 +1,8 @@
+
 import unittest
 from pathlib import Path
 import sys
+import numpy as np
 
 sys.path.append(
     str(Path(__file__).resolve().parent.parent / "src")
@@ -27,8 +29,9 @@ class TestEmbeddings(unittest.TestCase):
         model, embeddings = create_embeddings(chunks)
 
         self.assertEqual(embeddings.shape[0], 2)
-
         self.assertEqual(embeddings.shape[1], 384)
+
+        self.assertTrue(np.isfinite(embeddings).all())
 
 
 if __name__ == "__main__":

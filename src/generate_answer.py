@@ -17,6 +17,11 @@ def generate_answer(question, context):
             "GROQ_API_KEY not found in .env file"
         )
 
+    # Check whether retrieved context is available
+    if not context or not context.strip():
+        return "Information not found in the available documents."
+
+    # Initialize Groq client
     client = Groq(api_key=api_key)
 
     # Generate answer using retrieved context
@@ -30,7 +35,8 @@ def generate_answer(question, context):
                     "Answer using only the provided context. "
                     "If the answer is not available in the context, "
                     "say: Information not found in the available documents. "
-                    "Mention the source document used."
+                    "Mention the source document used. "
+                    "Do not invent information."
                 )
             },
             {
@@ -44,4 +50,11 @@ def generate_answer(question, context):
         temperature=0.2
     )
 
-    return response.choices[0].message.content
+    # Extract generated answer
+    answer = response.choices[0].message.content
+
+    # Handle empty responses
+    if not answer:
+        return "Unable to generate an answer."
+
+    return answer.strip()

@@ -50,6 +50,10 @@ class TestFAISS(unittest.TestCase):
             0.0
         )
 
+    def test_invalid_embeddings(self):
+
+        with self.assertRaises(ValueError):
+            build_faiss_index(np.array([]))
 
 if __name__ == "__main__":
     unittest.main()

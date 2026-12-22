@@ -1,138 +1,51 @@
-# StudyMate AI – Textbook-Based College Study Assistant
+# StudyMate AI
 
-## Project Description
+**An AI-powered subject-wise document question-answering system using Retrieval-Augmented Generation (RAG).**
 
-StudyMate AI is an AI-powered study assistant that helps college students understand and answer questions using their prescribed textbooks, reference books, and study materials.
+## Project Overview
 
-It retrieves relevant information from uploaded academic materials and generates structured answers based on the marks allocated to each question.
+StudyMate AI is a document-based question-answering application that allows users to upload PDF documents, organize them by subject, and ask questions based on their uploaded study materials.
 
-The application aims to preserve textbook terminology, provide document and page references, and avoid unsupported answers.
+The application uses semantic search to retrieve relevant document content and generates context-based answers using a Large Language Model (LLM).
 
-## Target Users
-- College Students
-- Teaching Staff
-- Academic Institutions
+## Key Features
 
-## Subject Libraries
+- PDF document upload and text extraction.
+- Subject-wise document organization.
+- Automatic text chunking with page metadata.
+- Semantic embedding generation.
+- FAISS vector indexing and similarity search.
+- Separate indexes for individual subjects and All Subjects.
+- Context-based answer generation using Groq.
+- Source document information for retrieved answers.
+- Streamlit-based user interface.
+- Unit testing and end-to-end pipeline testing.
 
-- Separate knowledge libraries for each subject.
-- Multiple textbooks and study materials within each subject.
-- Subject-specific search.
-- Cross-subject search across available libraries.
+## Technology Stack
 
-## Supported Materials
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | User interface |
+| PyPDF | PDF text extraction |
+| Sentence Transformers | Text embeddings |
+| FAISS | Vector similarity search |
+| Groq | LLM-based answer generation |
+| Python-dotenv | Environment variable management |
+| Unittest | Automated testing |
 
-Planned support:
-- Text-based PDF documents.
-- Scanned PDF documents using OCR.
-- JPG, JPEG and PNG images.
-- Question papers uploaded as PDFs or images.
-
-## Main Features
-
-- Subject-wise material management.
-- PDF text extraction.
-- OCR for scanned documents.
-- Text chunking and embeddings.
-- Semantic search using FAISS.
-- Cross-subject retrieval.
-- Typed questions and uploaded question papers.
-- Multiple-question processing.
-- Marks-based answer generation.
-- Document, chapter and page references.
-- Responses grounded in available study materials.
-
-## Marks-Based Answer Generation
-
-The application will support:
-- 2 Marks – Concise answers.
-- 3 Marks – Short explanations.
-- 5 Marks – Structured answers.
-- 8 Marks – Detailed explanations.
-- 10 Marks – Comprehensive answers.
-- Custom marks and answer depth.
-
-## Technologies
-
-- Python
-- Streamlit
-- Sentence Transformers
-- FAISS
-- Groq API
-- PyPDF / PyMuPDF
-- OCR tools (planned)
-- Pillow
-
-## Reliability Principles
-
-- Use uploaded academic materials as the primary evidence.
-- Preserve important textbook terminology.
-- Include source references wherever available.
-- Clearly indicate when information is not found in the available materials.
-- Avoid presenting unsupported information as textbook content.
-
-## Installation and Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone <your-github-repository-url>
-cd DevAssist
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the Virtual Environment
-
-**Windows PowerShell:**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 4. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Configure Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-GROQ_API_KEY=your_groq_api_key
-```
-
-Never upload `.env` to GitHub.
-
-## Running the Application
-
-```bash
-streamlit run src/app.py
-```
-
-## Running Automated Tests
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Planned Project Structure
+## Project Structure
 
 ```text
 DevAssist/
 │
 ├── documents/
-├── sample_data/
-├── subject_libraries/
-│   ├── data_science/
-│   ├── python_programming/
-│   └── dbms/
+│   ├── Computer Networks/
+│   ├── Database/
+│   ├── Git_GitHub/
+│   ├── Machine_Learning/
+│   ├── Python/
+│   └── Software_Testing/
 │
 ├── src/
 │   ├── app.py
@@ -142,47 +55,131 @@ DevAssist/
 │   ├── build_faiss.py
 │   ├── search_faiss.py
 │   ├── generate_answer.py
-│   └── test_pipeline.py
+│   ├── subject_index.py
+│   ├── subject_manager.py
+│   └── subject_search.py
 │
 ├── tests/
+│   ├── test_chunking.py
+│   ├── test_embeddings.py
+│   ├── test_extraction.py
+│   ├── test_faiss.py
+│   ├── test_generation.py
+│   ├── test_pipeline.py
+│   ├── test_search.py
+│   ├── test_subject_filtering.py
+│   ├── test_subject_index.py
+│   ├── test_subject_manager.py
+│   └── test_subject_search.py
+│
 ├── .env
 ├── .gitignore
-├── README.md
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
-*The subject-library structure above is planned and will be implemented during development.*
+## Application Workflow
 
-## Current Limitations
+1. Upload PDF documents.
+2. Extract text and page information.
+3. Divide extracted text into manageable chunks.
+4. Generate embeddings using Sentence Transformers.
+5. Build FAISS indexes for semantic search.
+6. Select a subject or All Subjects.
+7. Search for relevant document chunks.
+8. Pass retrieved context to the Groq API.
+9. Generate an answer based on the retrieved information.
 
-- Existing implementation primarily supports text-based PDFs.
-- OCR and image understanding are not yet implemented.
-- Subject-wise and cross-subject libraries are planned.
-- Question-paper parsing is planned.
-- Marks-based answer generation is planned.
-- Answer quality depends on source quality and retrieval accuracy.
-- Groq API answer generation requires an internet connection.
+## Installation and Setup
 
-## How StudyMate AI Will Work
+### 1. Clone the repository
 
-1. Create or select a subject.
-2. Upload textbooks and study materials.
-3. Extract text and process scanned content.
-4. Divide content into searchable chunks.
-5. Generate embeddings.
-6. Store the vectors in subject-specific FAISS indexes.
-7. Accept typed questions or uploaded question papers.
-8. Retrieve relevant information from the selected subject or all subjects.
-9. Generate answers according to the requested marks.
-10. Display answers with available document and page references.
+```bash
+git clone https://github.com/LaSignora-Sherin/DevAssist.git
+cd DevAssist
+```
 
-## Future Development
+### 2. Create a virtual environment
 
-- Complete subject-library management.
-- OCR and scanned-document processing.
-- Diagram and chart understanding.
-- Question-paper parsing.
-- Automatic marks detection.
-- Multi-question answer generation.
-- Improved retrieval and evaluation.
-- User-friendly academic interface.
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Replace the placeholder with your own API key. Never commit the `.env` file.
+
+## Running the Application
+
+From the project root, run:
+
+```bash
+streamlit run src/app.py
+```
+
+Streamlit will start the application in your browser.
+
+## Running Tests
+
+Run an individual test module:
+
+```bash
+python -m unittest tests.test_chunking -v
+```
+
+Run the complete test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Testing Results
+
+**32 automated tests passed successfully.**
+
+The test suite covers:
+
+- PDF extraction
+- Text chunking
+- Embedding generation
+- FAISS index creation
+- Semantic search
+- Answer generation
+- Subject filtering
+- Subject indexing
+- Subject management
+- Complete RAG pipeline
+
+## Environment Configuration
+
+The application requires a Groq API key for answer generation.
+
+The Sentence Transformers model may download its required model files during the first execution.
+
+## Project Status
+
+The core document retrieval and answer-generation pipeline has been implemented and tested. The complete automated test suite currently passes all 32 tests.
+
+---
+
+**StudyMate AI — Making study documents easier to search and understand.**

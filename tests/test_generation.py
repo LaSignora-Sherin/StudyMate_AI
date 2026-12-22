@@ -51,6 +51,37 @@ class TestAnswerGeneration(unittest.TestCase):
         # Verify Groq was called
         mock_client.chat.completions.create.assert_called_once()
 
+    @patch("generate_answer.os.getenv", return_value=None)
+    def test_missing_api_key(self, mock_getenv):
+
+        # Verify missing API key raises ValueError
+        with self.assertRaises(ValueError):
+            generate_answer(
+                "How do I install Python?",
+                "Python installation information."
+            )
+
+        mock_getenv.assert_called_once_with("GROQ_API_KEY")
+
+    @patch("generate_answer.Groq")
+    @patch.dict("os.environ", {"GROQ_API_KEY": "test_api_key"})
+    def test_empty_context(self, mock_groq):
+
+        # Call function with empty context
+        answer = generate_answer(
+            "How do I install Python?",
+            ""
+        )
+
+        # Verify fallback response
+        self.assertEqual(
+            answer,
+            "Information not found in the available documents."
+        )
+
+        # Groq should not be called
+        mock_groq.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
