@@ -1,14 +1,19 @@
 
 from pathlib import Path
 
+import numpy as np
 import pymupdf
-import pytesseract
 from PIL import Image
+from rapidocr import RapidOCR
+
+
+# Initialize the OCR engine once and reuse it
+ocr_engine = RapidOCR()
 
 
 def extract_text_with_ocr(pdf_path, page_number):
     """
-    Extract text from a PDF page using OCR.
+    Extract text from a scanned PDF page using RapidOCR.
 
     page_number is 1-based.
     """
@@ -40,16 +45,47 @@ def extract_text_with_ocr(pdf_path, page_number):
             alpha=False
         )
 
-        image = Image.frombytes(
-            "RGB",
-            [pix.width, pix.height],
-            pix.samples
+        # Convert image bytes into a NumPy array
+        image_array = np.frombuffer(
+            pix.samples,
+            dtype=np.uint8
+        ).reshape(
+            pix.height,
+            pix.width,
+            3
         )
 
-        # Recognize text using Tesseract
-        extracted_text = pytesseract.image_to_string(
-            image,
-            lang="eng"
-        )
+        # Convert RGB to BGR for RapidOCR
+        image_array = image_array[:, :, ::-1].copy()
 
-        return extracted_text.strip()
+        # Recognize text
+        result = ocr_engine(image_array)
+
+        if not result or not result.txts:
+            return ""
+
+        return "\n".join(result.txts).strip()
+
+
+def extract_text_from_image(image_file):
+    """
+    Extract text from an uploaded question image using RapidOCR.
+    Supports JPG, JPEG and PNG images.
+    """
+
+    # Open uploaded image and convert to RGB
+    image = Image.open(image_file).convert("RGB")
+
+    # Convert image into a NumPy array
+    image_array = np.array(image)
+
+    # Convert RGB to BGR for RapidOCR
+    image_array = image_array[:, :, ::-1].copy()
+
+    # Recognize text
+    result = ocr_engine(image_array)
+
+    if not result or not result.txts:
+        return ""
+
+    return "\n".join(result.txts).strip()

@@ -2,8 +2,10 @@
 from pathlib import Path
 from pypdf import PdfReader
 
-from ocr_utils import extract_text_with_ocr
-
+try:
+    from .ocr_utils import extract_text_with_ocr
+except ImportError:
+    from ocr_utils import extract_text_with_ocr
 
 def extract_documents(documents_dir):
 
@@ -27,9 +29,19 @@ def extract_documents(documents_dir):
 
             extracted_text = ""
 
-            for page in reader.pages:
+            for page_number, page in enumerate(
+                reader.pages,
+                start=1
+            ):
 
                 text = page.extract_text()
+
+                # Use RapidOCR when normal extraction returns no text
+                if not text or not text.strip():
+                    text = extract_text_with_ocr(
+                        pdf_file,
+                        page_number
+                    )
 
                 if text and text.strip():
                     extracted_text += text.strip() + "\n"
@@ -76,9 +88,8 @@ def extract_documents_with_pages(documents_dir):
 
                 text = page.extract_text()
 
-                # Use OCR when normal extraction returns no text
+                # Use RapidOCR when normal extraction returns no text
                 if not text or not text.strip():
-
                     text = extract_text_with_ocr(
                         pdf_file,
                         page_number

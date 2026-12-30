@@ -7,41 +7,31 @@ venv/
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 
 # Python cache
 __pycache__/
 *.py[cod]
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Logs and operating system files
+# Logs
 *.log
+
+# Operating system files
 .DS_Store
 Thumbs.db
 
+# Chat history
+chat_history.json
 
-# Virtual environments
-.venv/
-venv/
+# Local OCR testing files
+ocr_test_documents/
+sample_scanned.pdf
+sample_scanned_page.png
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
+# Local uploaded documents
+documents/
 
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Jupyter
+# Temporary files
 .ipynb_checkpoints/
-
-# Logs and operating system files
-*.log
-.DS_Store
-Thumbs.db
-
-# Local demo and test resources
-demo_vid/
+# Local sample and testing data
 sample_data/
